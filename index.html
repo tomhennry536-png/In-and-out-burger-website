@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In-N-Out Burger | Fresh. Never Frozen. Always Legendary.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #E4002B;
+            --secondary-yellow: #F5D000;
+            --dark-red: #8B0000;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-red);
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(228, 0, 43, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary-yellow);
+            color: var(--secondary-yellow);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary-yellow);
+            color: var(--primary-red);
+            transform: scale(1.05);
+        }
+
+        /* 1. STICKY NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 15px 0;
+        }
+
+        header.scrolled {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span:first-child { color: var(--primary-red); }
+        .logo span:last-child { color: var(--secondary-yellow); margin-left: 5px; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary-red);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transition: 0.5s ease;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        /* 2. HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(228, 0, 43, 0.05) 0px,
+                rgba(228, 0, 43, 0.05) 100px,
+                rgba(245, 208, 0, 0.05) 100px,
+                rgba(245, 208, 0, 0.05) 200px
+            );
+            animation: bgMove 20s linear infinite;
+        }
+
+        @keyframes bgMove {
+            from { background-position: 0 0; }
+            to { background-position: 400px 400px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: var(--primary-red);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--primary-red);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* 3. TRUST BAR */
+        .trust-bar {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 20px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .marquee {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee span {
+            display: inline-block;
+            padding: 0 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 4. FEATURED MENU */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--primary-red);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--secondary-yellow);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .menu-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .menu-card p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        /* 5. SECRET MENU */
+        .secret-menu {
+            background: var(--dark-red);
+            color: var(--white);
+        }
+
+        .secret-menu h2 {
+            color: var(--secondary-yellow);
+        }
+
+        .secret-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .secret-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            cursor: help;
+        }
+
+        .lock-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .secret-card h3 {
+            color: var(--secondary-yellow);
+            margin-bottom: 15px;
+        }
+
+        .secret-desc {
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .secret-card:hover .secret-desc {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        /* 6. HOW IT'S MADE */
+        .quality-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            text-align: center;
+        }
+
+        .step {
+            padding: 20px;
+        }
+
+        .step-num {
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(228, 0, 43, 0.1);
+            line-height: 1;
+            margin-bottom: -40px;
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .step h3 {
+            margin-bottom: 15px;
+            color: var(--primary-red);
+        }
+
+        /* 7. LOCATIONS */
+        .locations {
+            background: #f9f9f9;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 60px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 2px solid #ddd;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary-red);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .location-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .location-card h3 {
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .location-card p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .hours {
+            font-weight: 700;
+            margin: 15px 0;
+            display: block;
+        }
+
+        /* 8. TESTIMONIALS */
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 8px solid var(--secondary-yellow);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .stars {
+            color: var(--secondary-yellow);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .review-card blockquote {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .reviewer {
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+
+        /* 9. EMAIL CAPTURE */
+        .cta-section {
+            background: var(--primary-red);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            padding-top: 150px;
+        }
+
+        .wavy-divider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--secondary-yellow);
+            clip-path: polygon(0 0, 100% 0, 100% 50%, 0 100%);
+        }
+
+        .cta-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .email-form {
+            max-width: 500px;
+            margin: 40px auto 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: none;
+            outline: none;
+        }
+
+        .email-form .btn {
+            background: var(--secondary-yellow);
+            color: var(--primary-red);
+        }
+
+        .email-form .btn:hover {
+            background: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* 10. FOOTER */
+        footer {
+            background: var(--white);
+            padding: 80px 0 40px;
+            border-top: 5px solid var(--primary-red);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: var(--primary-red);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-red);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 900;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* ANIMATIONS ON SCROLL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s all ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .hero h1 { font-size: 3.5rem; }
+            .hero-btns { flex-direction: column; }
+            .section-title h2 { font-size: 2.5rem; }
+            .email-form { flex-direction: column; }
+            .search-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. STICKY NAVIGATION -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <span>IN-N-OUT</span><span>BURGER</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#locations">Locations</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#secret">Secret Menu</a></li>
+                    <li><a href="#order" class="btn btn-primary">Order Now</a></li>
+                </ul>
+                <div class="mobile-toggle" id="mobile-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#menu">Menu</a>
+        <a href="#locations">Locations</a>
+        <a href="#about">About</a>
+        <a href="#secret">Secret Menu</a>
+        <a href="#order" class="btn btn-primary">Order Now</a>
+    </div>
+
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h1>Fresh. Never Frozen. Always Legendary.</h1>
+                <p>Hand-crafted burgers made with 100% pure beef, baked buns, and farm-fresh produce — since 1948.</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn btn-primary">View Our Menu</a>
+                    <a href="#locations" class="btn btn-outline">Find a Location</a>
+                </div>
+            </div>
+            <div class="scroll-down" onclick="window.scrollTo(0, window.innerHeight)">
+                &#8595;
+            </div>
+        </section>
+
+        <!-- 3. TRUST BAR -->
+        <div class="trust-bar">
+            <div class="marquee">
+                <span>75+ Years Serving America</span>
+                <span>400+ Locations</span>
+                <span>100% Fresh, Never Frozen Beef</span>
+                <span>Baked Fresh Daily Buns</span>
+                <span>#1 Rated Fast Food in Customer Satisfaction</span>
+                <!-- Duplicate for infinite effect -->
+                <span>75+ Years Serving America</span>
+                <span>400+ Locations</span>
+                <span>100% Fresh, Never Frozen Beef</span>
+                <span>Baked Fresh Daily Buns</span>
+                <span>#1 Rated Fast Food in Customer Satisfaction</span>
+            </div>
+        </div>
+
+        <!-- 4. FEATURED MENU -->
+        <section id="menu" class="section-padding reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>The Menu. Simple. Perfect.</h2>
+                </div>
+                <div class="menu-grid">
+                    <article class="menu-card">
+                        <span class="menu-icon">🍔</span>
+                        <h3>Double-Double®</h3>
+                        <p>Two 100% pure beef patties, two slices of cheese, onions, lettuce, and tomato.</p>
+                        <span class="price">$5.95</span>
+                        <button class="btn btn-primary">Add to Order</button>
+                    </article>
+                    <article class="menu-card">
+                        <span class="menu-icon">🧀</span>
+                        <h3>Cheeseburger</h3>
+                        <p>100% pure beef patty, real American cheese, fresh onions, and our secret spread.</p>
+                        <span class="price">$3.85</span>
+                        <button class="btn btn-primary">Add to Order</button>
+                    </article>
+                    <article class="menu-card">
+                        <span class="menu-icon">🍔</span>
+                        <h3>Hamburger</h3>
+                        <p>The classic. 100% pure beef patty with all the fresh fixings on a baked bun.</p>
+                        <span class="price">$3.45</span>
+                        <button class="btn btn-primary">Add to Order</button>
+                    </article>
+                    <article class="menu-card">
+                        <span class="menu-icon">🍟</span>
+                        <h3>French Fries</h3>
+                        <p>Fresh, hand-cut potatoes prepared in 100% vegetable oil. Never frozen.</p>
+                        <span class="price">$2.50</span>
+                        <button class="btn btn-primary">Add to Order</button>
+                    </article>
+                    <article class="menu-card">
+                        <span class="menu-icon">🥤</span>
+                        <h3>Chocolate Shake</h3>
+                        <p>Made with real ice cream. Thick, creamy, and perfectly sweet.</p>
+                        <span class="price">$3.25</span>
+                        <button class="btn btn-primary">Add to Order</button>
+                    </article>
+                    <article class="menu-card">
+                        <span class="menu-icon">🍋</span>
+                        <h3>Lemonade</h3>
+                        <p>Refreshing, ice-cold lemonade made with real lemons and sugar.</p>
+                        <span class="price">$2.15</span>
+                        <button class="btn btn-primary">Add to Order</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. THE SECRET MENU -->
+        <section id="secret" class="section-padding secret-menu reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>The Secret Menu. Shh.</h2>
+                </div>
+                <div class="secret-grid">
+                    <div class="secret-card">
+                        <span class="lock-icon">🔒</span>
+                        <h3>Animal Style</h3>
+                        <p class="secret-desc">Mustard-cooked patty, extra spread, and grilled onions. A cult classic.</p>
+                    </div>
+                    <div class="secret-card">
+                        <span class="lock-icon">🔒</span>
+                        <h3>Protein Style</h3>
+                        <p class="secret-desc">Your favorite burger wrapped in fresh, hand-leafed lettuce instead of a bun.</p>
+                    </div>
+                    <div class="secret-card">
+                        <span class="lock-icon">🔒</span>
+                        <h3>4x4</h3>
+                        <p class="secret-desc">Four 100% pure beef patties and four slices of real American cheese. Legendary.</p>
+                    </div>
+                    <div class="secret-card">
+                        <span class="lock-icon">🔒</span>
+                        <h3>Neapolitan Shake</h3>
+                        <p class="secret-desc">A perfect swirl of chocolate, vanilla, and strawberry in one cup.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. HOW IT'S MADE -->
+        <section id="about" class="section-padding reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Quality Promise</h2>
+                </div>
+                <div class="quality-steps">
+                    <div class="step">
+                        <span class="step-num">01</span>
+                        <span class="step-icon">🥩</span>
+                        <h3>Fresh Beef Daily</h3>
+                        <p>Delivered daily from our own patty-making facilities. Never frozen, never compromised.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">02</span>
+                        <span class="step-icon">🍞</span>
+                        <h3>Buns Baked In-House</h3>
+                        <p>Slow-rising sponge dough baked fresh daily for that signature golden, soft texture.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">03</span>
+                        <span class="step-icon">🥬</span>
+                        <h3>Hand-Leafed Veggies</h3>
+                        <p>Real lettuce hand-leafed daily, real onions sliced fresh, and vine-ripened tomatoes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. LOCATIONS -->
+        <section id="locations" class="section-padding locations reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Find Your Nearest In-N-Out</h2>
+                </div>
+                <div class="search-container">
+                    <input type="text" placeholder="Enter Zip Code or City...">
+                    <button class="btn btn-primary">Search</button>
+                </div>
+                <div class="location-grid">
+                    <div class="location-card">
+                        <h3>Los Angeles, CA</h3>
+                        <p>9149 S Sepulveda Blvd</p>
+                        <p>Los Angeles, CA 90045</p>
+                        <span class="hours">Mon–Sun 10:30am–1:00am</span>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 10px;">Get Directions</button>
+                    </div>
+                    <div class="location-card">
+                        <h3>Las Vegas, NV</h3>
+                        <p>4888 Dean Martin Dr</p>
+                        <p>Las Vegas, NV 89103</p>
+                        <span class="hours">Mon–Sun 10:30am–1:00am</span>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 10px;">Get Directions</button>
+                    </div>
+                    <div class="location-card">
+                        <h3>Phoenix, AZ</h3>
+                        <p>2717 W Bell Rd</p>
+                        <p>Phoenix, AZ 85053</p>
+                        <span class="hours">Mon–Sun 10:30am–1:00am</span>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 10px;">Get Directions</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. TESTIMONIALS -->
+        <section class="section-padding reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>The People Have Spoken</h2>
+                </div>
+                <div class="review-grid">
+                    <div class="review-card">
+                        <span class="stars">★★★★★</span>
+                        <blockquote>"The Double-Double is literally the gold standard of burgers. I fly into LAX just to get one before I even leave the airport area!"</blockquote>
+                        <p class="reviewer">Sarah J., Chicago</p>
+                    </div>
+                    <div class="review-card">
+                        <span class="stars">★★★★★</span>
+                        <blockquote>"Animal Style fries are a spiritual experience. You can taste the freshness in every single bite, and the price is unbeatable."</blockquote>
+                        <p class="reviewer">Mark T., Austin</p>
+                    </div>
+                    <div class="review-card">
+                        <span class="stars">★★★★★</span>
+                        <blockquote>"Been coming here for 30 years and the quality has never dipped once. It's the only fast food I actually feel good about eating."</blockquote>
+                        <p class="reviewer">David L., San Diego</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. EMAIL CAPTURE -->
+        <section class="section-padding cta-section">
+            <div class="wavy-divider"></div>
+            <div class="container cta-content">
+                <h2>Get Secret Deals & New Drop Alerts</h2>
+                <p>Join the inner circle and be the first to know about new locations and limited merch.</p>
+                <form class="email-form" onsubmit="event.preventDefault(); alert('Welcome to the cult!');">
+                    <input type="email" placeholder="Your best email address..." required>
+                    <button type="submit" class="btn">Join the Cult</button>
+                </form>
+                <p style="font-size: 0.8rem; opacity: 0.8;">No spam. Just burgers.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">
+                        <span>IN-N-OUT</span><span>BURGER</span>
+                    </a>
+                    <p style="margin-top: 20px;">Quality you can taste since 1948.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">𝕏</a>
+                        <a href="#" class="social-icon">📸</a>
+                        <a href="#" class="social-icon">ⓕ</a>
+                        <a href="#" class="social-icon">🎵</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#menu">Burgers</a></li>
+                        <li><a href="#menu">Fries</a></li>
+                        <li><a href="#menu">Drinks</a></li>
+                        <li><a href="#secret">Secret Menu</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Merchandise</a></li>
+                        <li><a href="#locations">Locations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 In-N-Out Burger. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // STICKY NAV SCROLL EFFECT
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // MOBILE MENU TOGGLE
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+            
+            // Animate hamburger to X
+            const spans = mobileToggle.querySelectorAll('span');
+            if (mobileMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                const spans = mobileToggle.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+
+        // REVEAL ON SCROLL
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const revealTop = el.getBoundingClientRect().top;
+                const revealPoint = 150;
+
+                if (revealTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // SMOOTH SCROLL FOR ALL ANCHORS
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ANIMATED COUNTER (SIMULATED)
+        const steps = document.querySelectorAll('.step-num');
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const finalValue = parseInt(target.innerText);
+                    let startValue = 0;
+                    const duration = 1000;
+                    const startTime = performance.now();
+
+                    const animate = (currentTime) => {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const currentNum = Math.floor(progress * finalValue);
+                        target.innerText = currentNum < 10 ? '0' + currentNum : currentNum;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(animate);
+                        } else {
+                            target.innerText = finalValue < 10 ? '0' + finalValue : finalValue;
+                        }
+                    };
+                    requestAnimationFrame(animate);
+                    observer.unobserve(target);
+                }
+            });
+        }, observerOptions);
+
+        steps.forEach(step => observer.observe(step));
+    </script>
+</body>
+</html>
